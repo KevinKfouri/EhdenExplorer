@@ -1,0 +1,408 @@
+/* ==================== COLOR SYSTEM ==================== */
+:root {
+  --ee-primary: #0f766e;         /* teal */
+  --ee-primary-light: #14b8a6;   /* lighter teal */
+  --ee-accent: #22c55e;          /* green accent */
+
+  --ee-dark: #020617;            /* very dark navy */
+  --ee-muted: #64748b;           /* muted text */
+
+  --ee-bg: #e5e7eb;              /* page background */
+  --ee-section-bg: #f8fafc;      /* section background */
+  --ee-card-bg: #ffffff;
+  --ee-border: #d4d4d8;
+}
+
+/* Global */
+body {
+  background-color: var(--ee-bg);
+  color: var(--ee-dark);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+
+.navbar-brand {
+  font-weight: 800;
+  color: var(--ee-primary) !important;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--ee-muted) !important;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: var(--ee-primary) !important;
+}
+
+
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+/* subtle animated background glow */
+@keyframes heroGlow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(10px, -8px, 0) scale(1.03);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+}
+
+.hero-section {
+  position: relative;
+  min-height: 420px;
+  padding: 4rem 0 3rem;
+  color: #f9fafb;
+
+  background: radial-gradient(circle at top left, #0f172a 0, transparent 55%),
+              radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.4), transparent 60%),
+              linear-gradient(135deg, #020617 0%, #0f766e 45%, #14b8a6 100%);
+  overflow: hidden;
+}
+
+/* animated glow element */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  top: -120px;
+  right: -120px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.25), transparent 70%);
+  opacity: 0.7;
+  filter: blur(2px);
+  animation: heroGlow 12s ease-in-out infinite;
+}
+
+.hero-section::after {
+  /* soft overlay from left to darken text area slightly */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(2, 6, 23, 0.7), transparent 60%);
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+}
+
+.hero-subtitle {
+  font-size: 0.98rem;
+  color: rgba(241, 245, 249, 0.9);
+  margin-bottom: 1.75rem;
+}
+
+
+
+/* =========================================================
+   HERO SEARCH BAR
+========================================================= */
+
+.hero-search {
+  max-width: 880px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 1.25rem;
+  padding: 0.75rem 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.hero-search .row {
+  --bs-gutter-x: 0.75rem;
+  --bs-gutter-y: 0.4rem;
+}
+
+.hero-search .form-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+  margin-bottom: 0.15rem;
+}
+
+/* Remove borders inside, keep card border only */
+.hero-search .input-group-text,
+.hero-search .form-control {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.hero-search .input-group-text {
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+  color: #9ca3af;
+}
+
+.hero-search .form-control {
+  padding-left: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.hero-search .form-control::placeholder {
+  color: #9ca3af;
+}
+
+/* Desktop column separators, lighter */
+@media (min-width: 768px) {
+  .hero-search .col-md-6,
+  .hero-search .col-md-3,
+  .hero-search .col-md-2 {
+    border-right: 1px solid #e5e7eb;
+  }
+  .hero-search .col-md-1 {
+    border-right: none;
+  }
+}
+
+/* Fix search button: full column, clear shape */
+.hero-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: var(--ee-primary);
+  color: #f9fafb;
+  border: none;
+  border-radius: 0.85rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding-inline: 0.75rem;
+  padding-block: 0.6rem;
+  transition: background-color 0.18s ease, transform 0.12s ease,
+              box-shadow 0.18s ease;
+}
+
+.hero-search-btn:hover {
+  background: var(--ee-primary-light);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.25);
+}
+
+.hero-search-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  .hero-search-btn {
+    height: 100%;
+  }
+}
+
+/* Mobile tweaks */
+@media (max-width: 767.98px) {
+  .hero-section {
+    padding-top: 3.2rem;
+    padding-bottom: 2.6rem;
+  }
+
+  .hero-search {
+    border-radius: 1.1rem;
+    padding: 0.9rem 0.9rem;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.45);
+  }
+}
+
+
+
+/* =========================================================
+   HERO TAGS
+========================================================= */
+
+.hero-tags {
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  color: rgba(226, 232, 240, 0.95);
+}
+
+.hero-tag-link {
+  color: #e5e7eb;
+  text-decoration: underline;
+  text-decoration-color: rgba(209, 213, 219, 0.7);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.hero-tag-link:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
+
+
+/* =========================================================
+   SECTION TITLES & SPACING
+========================================================= */
+
+section {
+  padding: 3rem 0;
+}
+
+section h2 {
+  color: var(--ee-primary);
+  font-weight: 800;
+}
+
+
+
+/* =========================================================
+   ACTIVITY CARDS
+========================================================= */
+
+.activity-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  background: radial-gradient(circle at top left, #f4f4f5, #ffffff);
+  border: 1px solid var(--ee-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.activity-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+  border-color: rgba(15, 118, 110, 0.4);
+}
+
+.activity-card img {
+  object-fit: cover;
+}
+
+.activity-title {
+  color: var(--ee-dark);
+  font-weight: 600;
+}
+
+.text-warning i {
+  color: #fbbf24 !important;
+}
+
+
+
+/* =========================================================
+   CATEGORY PILLS
+========================================================= */
+
+.category-pill {
+  background: rgba(15, 118, 110, 0.08);
+  color: var(--ee-primary);
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 118, 110, 0.4);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: 0.22s ease;
+}
+
+.category-pill:hover {
+  background: var(--ee-primary);
+  color: #f9fafb;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(15, 118, 110, 0.4);
+}
+
+
+
+/* =========================================================
+   FEATURED CAROUSEL
+========================================================= */
+
+#featuredCarousel .carousel-inner {
+  padding-bottom: 1rem;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.4));
+}
+
+
+
+/* =========================================================
+   WHY BOOK WITH US
+========================================================= */
+
+.bg-light {
+  background: var(--ee-section-bg) !important;
+}
+
+.why-icon {
+  background: rgba(15, 118, 110, 0.15);
+  color: var(--ee-primary);
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+  background: #ffffff;
+  padding: 2rem 0;
+}
+
+.footer a {
+  color: var(--ee-muted);
+  transition: color 0.18s ease;
+}
+
+.footer a:hover {
+  color: var(--ee-primary);
+}
+
+
+
+/* =========================================================
+   RESPONSIVE HERO TITLE
+========================================================= */
+
+@media (max-width: 767px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+}
